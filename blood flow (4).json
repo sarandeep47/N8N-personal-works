@@ -1,0 +1,524 @@
+{
+  "name": "blood flow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1hwZjk6kiEVo5wL_IcsXikLtzlhk6dFtKFxbJ0POvaho",
+          "mode": "list",
+          "cachedResultName": "Blood Form (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hwZjk6kiEVo5wL_IcsXikLtzlhk6dFtKFxbJ0POvaho/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1182147536,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hwZjk6kiEVo5wL_IcsXikLtzlhk6dFtKFxbJ0POvaho/edit#gid=1182147536"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        336,
+        -1488
+      ],
+      "id": "5841706f-f342-4519-b0b4-48be53877c78",
+      "name": "Google Sheets Trigger1",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "I4v2Ogm6gg8cDwVy",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Gmail }}",
+        "subject": "Urgent Blood Emergency – Immediate Help Needed",
+        "message": "=<!DOCTYPE html>\n\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Blood Emergency</title>\n</head>\n\n<body style=\"margin:0; padding:0; background-color:#f4f6f8; font-family:Arial, Helvetica, sans-serif;\">\n\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#f4f6f8; padding:20px;\">\n    <tr>\n      <td align=\"center\">\n\n```\n    <!-- Main Container -->\n    <table width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#ffffff; border-radius:8px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.1);\">\n\n      <!-- HEADER IMAGE -->\n      <tr>\n        <td align=\"center\" style=\"padding:20px; background-color:#ffffff;\">\n          <img\n            src=\"IMAGE_URL_HERE\"\n            alt=\"Blood Emergency\"\n            width=\"180\"\n            style=\"display:block; max-width:100%; height:auto;\"\n          />\n        </td>\n      </tr>\n\n      <!-- TITLE -->\n      <tr>\n        <td align=\"center\" style=\"padding:10px 30px;\">\n          <h2 style=\"margin:0; color:#c62828; font-size:24px;\">\n            URGENT BLOOD REQUIREMENT\n          </h2>\n        </td>\n      </tr>\n\n      <!-- CONTENT -->\n      <tr>\n        <td style=\"padding:20px 30px; color:#333333; font-size:16px; line-height:1.6;\">\n          <p>\n            An emergency blood requirement has been reported.\n          </p>\n\n          <p style=\"font-size:18px;\">\n            <strong>Required Blood Group:</strong>\n            <span style=\"color:#c62828;\">\n{{ $('If1').item.json['Blood Group Required'] }}\n            </span>\n          </p>\n\n          <p>\n            Your blood group can be helpful for this emergency purpose.\n            Kindly contact the number below if you are available to help.\n          </p>\n\n          <p>\n            <strong>Contact Number:</strong> XXXXXXXXXX<br/>\n            <strong>Address:</strong> XXXX\n          </p>\n\n          <p style=\"margin-top:20px;\">\n            Thank you for your support.\n          </p>\n        </td>\n      </tr>\n\n      <!-- FOOTER -->\n      <tr>\n        <td align=\"center\" style=\"background-color:#fbe9e7; padding:15px; font-size:13px; color:#555555;\">\n          <p style=\"margin:4px 0;\">\n            Email: xxxx@gmail.com\n          </p>\n          <p style=\"margin:4px 0;\">\n            Phone: XXXXXXXXXX\n          </p>\n          <p style=\"margin:6px 0;\">\n            This is an automated emergency notification.\n          </p>\n        </td>\n      </tr>\n\n    </table>\n    <!-- End Main Container -->\n\n  </td>\n</tr>\n```\n\n  </table>\n\n</body>\n</html>\n",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1664,
+        -1488
+      ],
+      "id": "2725a28e-1a94-49ed-a304-1e0dc7fa678e",
+      "name": "Send a message1",
+      "webhookId": "f91376e5-093d-4946-b9a7-f593d645db7f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "jb1L5WCLwDKYYYal",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1248,
+        -1504
+      ],
+      "id": "f90f8c45-a95b-41c7-a8d2-4817a2d5c3ff",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "amount": 7
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1488,
+        -1488
+      ],
+      "id": "377d043a-9b7c-448d-8aad-275e157a7401",
+      "name": "Wait1",
+      "webhookId": "5fd5c56c-f50e-47d1-a99f-249969ad6470"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1hwZjk6kiEVo5wL_IcsXikLtzlhk6dFtKFxbJ0POvaho",
+          "mode": "list",
+          "cachedResultName": "Blood Form (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hwZjk6kiEVo5wL_IcsXikLtzlhk6dFtKFxbJ0POvaho/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1182147536,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hwZjk6kiEVo5wL_IcsXikLtzlhk6dFtKFxbJ0POvaho/edit#gid=1182147536"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row": "={{ $('If1').item.json.row }}",
+            "Mail/Message Status": "Sent",
+            "Processing": "No",
+            "Processed_At": "={{$now}}"
+          },
+          "matchingColumns": [
+            "row"
+          ],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Blood Group Required",
+              "displayName": "Blood Group Required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Name of Patient",
+              "displayName": "Name of Patient",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Mail/Message Status",
+              "displayName": "Mail/Message Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row",
+              "displayName": "row",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Processing",
+              "displayName": "Processing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Processed_At",
+              "displayName": "Processed_At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1488,
+        -1680
+      ],
+      "id": "01eff320-08c9-4dc8-be5b-a4126db79aa0",
+      "name": "Append or update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fHbkAwu7zO6mguHd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Xu1P6B_8NPpTOCMUxVtV9kS9x2_SeiHmRmbUgFep4RI",
+          "mode": "list",
+          "cachedResultName": "Blood Group Data (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Xu1P6B_8NPpTOCMUxVtV9kS9x2_SeiHmRmbUgFep4RI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1678116490,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Xu1P6B_8NPpTOCMUxVtV9kS9x2_SeiHmRmbUgFep4RI/edit#gid=1678116490"
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        832,
+        -1504
+      ],
+      "id": "73a215e7-bf6b-495b-b660-235dce6adaaf",
+      "name": "Get row(s) in sheet1",
+      "executeOnce": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fHbkAwu7zO6mguHd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get required blood group\nlet required = $('If1').first().json['Blood Group Required'];\n\nif (!required) {\n  throw new Error(\"Blood Group Required is missing\");\n}\n\n// Normalize function (fix Unicode minus)\nconst normalize = (bg) =>\n  bg\n    .replace('−', '-')   // Unicode minus → ASCII minus\n    .replace('–', '-')   // En dash safety\n    .replace('—', '-')   // Em dash safety\n    .toUpperCase()\n    .trim();\n\n// Normalize required blood group\nrequired = normalize(required);\n\n// Compatibility rules\nconst compatibility = {\n  \"O-\": [\"O-\"],\n  \"O+\": [\"O-\", \"O+\"],\n  \"A-\": [\"O-\", \"A-\"],\n  \"A+\": [\"O-\", \"O+\", \"A-\", \"A+\"],\n  \"B-\": [\"O-\", \"B-\"],\n  \"B+\": [\"O-\", \"O+\", \"B-\", \"B+\"],\n  \"AB-\": [\"O-\", \"A-\", \"B-\", \"AB-\"],\n  \"AB+\": [\"ALL\"]\n};\n\n// Filter donors\nreturn items.filter(item => {\n  if (!item.json[\"Blood Group\"]) return false;\n\n  const donorGroup = normalize(item.json[\"Blood Group\"]);\n\n  return (\n    compatibility[required].includes(\"ALL\") ||\n    compatibility[required].includes(donorGroup)\n  );\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        -1504
+      ],
+      "id": "7924b35f-898c-4404-a49e-7670404423a6",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "8288715b-bc3a-45b4-ab4b-7be236b715c2",
+              "leftValue": "={{ $json['Mail/Message Status'] }}",
+              "rightValue": "Sent",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "18a6d6ad-2d38-4a82-b84e-5ed98579f197",
+              "leftValue": "={{ $json.Processing }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        544,
+        -1488
+      ],
+      "id": "9e78ec3a-0054-4a24-806a-c8db43ef3663",
+      "name": "If1",
+      "alwaysOutputData": false,
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1hwZjk6kiEVo5wL_IcsXikLtzlhk6dFtKFxbJ0POvaho",
+          "mode": "list",
+          "cachedResultName": "Blood Form (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hwZjk6kiEVo5wL_IcsXikLtzlhk6dFtKFxbJ0POvaho/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1182147536,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hwZjk6kiEVo5wL_IcsXikLtzlhk6dFtKFxbJ0POvaho/edit#gid=1182147536"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Processing": "Yes",
+            "row": "={{ $json.row }}"
+          },
+          "matchingColumns": [
+            "row"
+          ],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Blood Group Required",
+              "displayName": "Blood Group Required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Name of Patient",
+              "displayName": "Name of Patient",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Mail/Message Status",
+              "displayName": "Mail/Message Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row",
+              "displayName": "row",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Processing",
+              "displayName": "Processing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        832,
+        -1696
+      ],
+      "id": "4cca6886-a4bc-402d-a4a2-125babc1758b",
+      "name": "Append or update row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fHbkAwu7zO6mguHd",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet1": {
+      "main": [
+        []
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append or update row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "8a6bd421-e748-4c1d-9bcb-92fec1471569",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "56c2931558c13ec2f9c91251f785399364dfdb355859b32140c901cc0835dd25"
+  },
+  "id": "1ZGTWvBtlM4vUg7XEELPc",
+  "tags": []
+}
